@@ -40,7 +40,7 @@ function rowToEmailLog(row: EmailLogRow): EmailLog {
 
 /** Log a sent email. */
 export function createEmailLog(data: {
-  leadId: number;
+  leadId: number | null;
   campaignId?: number | null;
   message?: string | null;
   status?: EmailLogStatus;

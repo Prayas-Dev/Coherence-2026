@@ -34,3 +34,7 @@ next-env.d.ts
 
 # sqlite db (local dev)
 /data
+
+# google oauth credentials
+client_secret*.json
+token.json
