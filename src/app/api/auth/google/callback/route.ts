@@ -9,20 +9,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { getTokensFromCode } from "@/services/gmailService";
 
 export async function GET(request: NextRequest) {
-    const code = request.nextUrl.searchParams.get("code");
+  const code = request.nextUrl.searchParams.get("code");
 
-    if (!code) {
-        return NextResponse.json(
-            { ok: false, error: "No authorization code received from Google." },
-            { status: 400 }
-        );
-    }
+  if (!code) {
+    return NextResponse.json(
+      { ok: false, error: "No authorization code received from Google." },
+      { status: 400 }
+    );
+  }
 
-    try {
-        const tokens = await getTokensFromCode(code);
+  try {
+    const tokens = await getTokensFromCode(code);
 
-        // Return an HTML page showing the refresh token for easy copying
-        const html = `
+    // Return an HTML page showing the refresh token for easy copying
+    const html = `
       <!DOCTYPE html>
       <html lang="en">
       <head>
@@ -69,12 +69,12 @@ export async function GET(request: NextRequest) {
       </html>
     `;
 
-        return new NextResponse(html, {
-            status: 200,
-            headers: { "Content-Type": "text/html" },
-        });
-    } catch (err) {
-        const msg = err instanceof Error ? err.message : "Token exchange failed";
-        return NextResponse.json({ ok: false, error: msg }, { status: 500 });
-    }
+    return new NextResponse(html, {
+      status: 200,
+      headers: { "Content-Type": "text/html" },
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Token exchange failed";
+    return NextResponse.json({ ok: false, error: msg }, { status: 500 });
+  }
 }
